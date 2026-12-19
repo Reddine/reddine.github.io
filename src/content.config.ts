@@ -1,9 +1,12 @@
 // Import utilities from `astro:content`
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
-// Define a `type` and `schema` for each collection
+// Define a `loader` and `schema` for each collection
+// Files starting with `_` are drafts and are not loaded
 const postsCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
     pubDate: z.date(),
@@ -19,7 +22,7 @@ const postsCollection = defineCollection({
 
 // Define projects collection based on actual content
 const projectsCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     launchYear: z.number(),
@@ -33,25 +36,11 @@ const projectsCollection = defineCollection({
   }),
 });
 
-// Define publications collection for BibTeX entries
-const publicationsCollection = defineCollection({
-  type: 'content',
-  // Since you're using BibTeX files, we'll need to handle them differently
-  // You might want to process the .bib file separately using a BibTeX parser
-  schema: z.object({
-    // This is a minimal schema - you might need to adjust based on how you're
-    // processing the BibTeX data
-    title: z.string().optional(),
-    authors: z.array(z.string()).optional(),
-    year: z.number().optional(),
-    doi: z.string().optional(),
-    url: z.string().optional(),
-  }),
-});
+// Publications are not a collection: src/pages/publications/index.astro
+// reads src/content/publications/publications.bib directly with citation-js.
 
 // Export collections object with all collections
 export const collections = {
   posts: postsCollection,
   projects: projectsCollection,
-  publications: publicationsCollection,
 };

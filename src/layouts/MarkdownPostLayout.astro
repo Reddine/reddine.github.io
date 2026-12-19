@@ -5,7 +5,9 @@ const { frontmatter } = Astro.props;
 
 <BaseLayout pageTitle={frontmatter.title}>
   <h1 class="mb-6 text-5xl font-bold">{frontmatter.title}</h1>
-  <p><em>{frontmatter.description}</em></p>
+  <p>
+    <em>{frontmatter.description}</em>
+  </p>
   <p>{frontmatter.pubDate.toDateString()}</p>
 
   <p>Written by: {frontmatter.author}</p>
@@ -13,13 +15,11 @@ const { frontmatter } = Astro.props;
   <img src={frontmatter.image.url} width="300" alt={frontmatter.image.alt} />
 
   <div class="tags">
-    {
-      frontmatter.tags.map((tag: any) => (
-        <a href={`/tags/${tag}`} class="me-2 inline-flex rounded-full bg-sky-400 px-2 py-2 text-white">
-          <span>{tag}</span>
-        </a>
-      ))
-    }
+    {frontmatter.tags.map((tag: any) => (
+      <a href={`/tags/${tag}`} class="me-2 inline-flex rounded-full bg-sky-400 px-2 py-2 text-white">
+        <span>{tag}</span>
+      </a>
+    ))}
   </div>
 
   <slot />
